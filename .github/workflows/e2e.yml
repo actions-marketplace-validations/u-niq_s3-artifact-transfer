@@ -33,7 +33,7 @@ jobs:
         os: [ubuntu-latest, macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - run: test/e2e-files.sh out
       - name: Upload artifact "e2e-${{ matrix.os }}"
         uses: ./upload
@@ -57,7 +57,7 @@ jobs:
         os: [ubuntu-latest, macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - run: test/e2e-files.sh out
       - name: Upload artifact "e2e-with-links-${{ matrix.os }}"
         id: upload
@@ -96,7 +96,7 @@ jobs:
         os: [ubuntu-latest, macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - run: test/e2e-files.sh expected
       - name: Download artifact "e2e-${{ matrix.os }}"
         id: download
@@ -127,7 +127,7 @@ jobs:
         os: [ubuntu-latest, macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - run: test/e2e-files.sh expected
       - name: Download all artifacts
         uses: ./download
@@ -151,7 +151,7 @@ jobs:
     if: github.repository == 'u-niq/s3-artifact-transfer' && github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - name: Use the root action (expected to fail)
         id: root
         continue-on-error: true
